@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+*.egg
+.eggs/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Experiment outputs are not tracked. CPR is a *post-hoc* method, so the
+# pretrained baseline checkpoints and the cached data splits are inputs it
+# cannot run without: projection/cpr/data.py raises FileNotFoundError on a
+# missing split-cache entry rather than rebuilding it, and only
+# experiments/lp/run.py writes it, while training a baseline. A clone therefore
+# has to run the `baselines` stage before any CPR command works.
+results/lp_data_cache/
+
+# environment.yml is a machine-specific `conda env export` that also pins
+# pyepo==0.2.4 from PyPI, shadowing the local editable pkg/ install.
+# Use requirements.txt + pkg/ instead.
+environment.yml
+
+# Raw energy run outputs.
+results/energy_load*_cpr/
+results/energy_mse_*/
+results/energy_paper_alternatives/
+results/energy_allmethod_server_state_shift_*/
+results/energy_pyepo/cache/
+
+# Experiment outputs, rendered figures, the Figure 1 measurements, and the
+# paper PDF stay out of the repository.
+results/
+figures/
+fig_ks_spo_shared_gradient_interference.csv
+AAAI_27_CPR.pdf

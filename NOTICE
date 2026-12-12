@@ -1,0 +1,104 @@
+This repository includes third-party software.
+
+================================================================================
+EnergyExperiment  --  experiments/energy/, third_party/ltr-predopt/
+================================================================================
+
+The SEMO data protocol and energy-scheduling formulation are adapted from the
+official implementation of "Learning to Rank when Grades Matter" (ICML 2022).
+
+    Upstream: https://github.com/JayMan91/ltr-predopt
+    Source commit: 688bdb5
+    License: Apache License 2.0
+
+Unmodified upstream data files are redistributed under third_party/ltr-predopt/
+so the energy experiments are runnable without a second checkout. The upstream
+Apache-2.0 license text is included there as third_party/ltr-predopt/LICENSE,
+and the pinned commit as third_party/ltr-predopt/COMMIT.
+
+    EnergyExperiment/prices2013.dat
+        sha256 c8086b6b026c1edce01bea265392e42ce46245e9f7f5e88d871232e8c6176faf
+    EnergyExperiment/EnergyCost/load1/day01.txt
+        sha256 770617778a56cf167d5ef389462e7ede95ac4a456eaa2cc6d3f68b60f62593d8
+    EnergyExperiment/EnergyCost/load2/day01.txt
+        sha256 63d4ddf681780fa72ae1bcfd663f9838feefde9abb7dda91d8a4ba3b7410ca2c
+
+These files are redistributed verbatim; no modifications were made.
+
+The adaptation adds a compact equivalent scheduling formulation, an explicit
+price-to-objective map, and CPR experiment integration.
+
+The source in this repository carries no comments, so the per-file attribution
+that would otherwise sit in module docstrings is consolidated here. The following files are derived from, or reimplement, the
+upstream work and are covered by the Apache-2.0 terms above:
+
+    experiments/energy/energy_problem.py   SEMO data prep + scheduling model,
+                                           following upstream EnergyExperiment
+    experiments/energy/ltr_methods.py      Lightning-free reimplementation of
+                                           the upstream LTR energy losses
+                                           (SPO, BB, MAP, NCE, ListNet)
+    experiments/energy/energy_lava.py      LAVA-TNP250 adjacency preprocessing
+                                           for the SEMO polytope
+    experiments/energy/loss_methods.py     upstream training protocol and
+                                           per-loss hyperparameters
+    experiments/energy/__init__.py         package for the above
+
+The remaining files under experiments/energy/ are this work's own experiment
+drivers, which consume the modules listed above.
+
+A copy of the Apache License 2.0 is available at
+https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+PyEPO  --  pkg/pyepo/
+================================================================================
+
+`pkg/pyepo/` is a modified redistribution of PyEPO (version 0.2.4),
+originally developed by Bo Tang and Elias B. Khalil.
+
+    Upstream: https://github.com/khalil-research/PyEPO
+    License:  MIT
+
+Modifications made for this work:
+
+  Added
+    pyepo/func/base.py               BaseProjection (OSQP-based projection loss)
+    pyepo/func/projection.py         Projection
+    pyepo/func/normal_injection.py   NormalInjectionProjection
+    pyepo/func/utils.py              gurobi_to_osqp_matrices,
+                                     detect_active_constraints,
+                                     compute_projection_gradient
+    pyepo/model/grb/randomlp.py      random LP instance generator
+    pyepo/data/california.py         California housing data loader
+    pyepo/data/realestate.py         real-estate data loader
+
+  Removed
+    pyepo/func/contrastive.py, pyepo/func/rank.py
+    pyepo/model/grb/tsp.py, pyepo/model/grb/portfolio.py
+    pyepo/data/tsp.py
+
+The MIT license text below applies to the PyEPO portions of this repository.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2021 Bo Tang, Elias B. Khalil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
