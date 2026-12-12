@@ -1,4 +1,4 @@
-# Recovering Predictions without Regretting Decisions
+# Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning
 
 Official implementation of CPR (Cone-constrained Prediction Recovery), from the
 AAAI-27 paper
