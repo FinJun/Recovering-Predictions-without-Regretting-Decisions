@@ -1,8 +1,9 @@
 # Recovering Predictions without Regretting Decisions
 
 Official implementation of CPR (Cone-constrained Prediction Recovery), from the
-AAAI-27 paper *Recovering Predictions without Regretting Decisions* by
-Junhyeong Lee, Sangjin Jin, and Yongjae Lee.
+AAAI-27 paper
+[*Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning*](https://arxiv.org/abs/2612.10859)
+by Junhyeong Lee, Sangjin Jin, and Yongjae Lee.
 
 ## Setup
 
@@ -87,7 +88,7 @@ SHA-256 before they start, so the energy experiments need no extra checkout.
 
 ```bibtex
 @inproceedings{lee2027recovering,
-  title     = {Recovering Predictions without Regretting Decisions},
+  title     = {Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning},
   author    = {Lee, Junhyeong and Jin, Sangjin and Lee, Yongjae},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
