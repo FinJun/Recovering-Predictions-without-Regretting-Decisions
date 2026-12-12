@@ -1,8 +1,8 @@
 # Recovering Predictions without Regretting Decisions
 
-Code for CPR — Cone-constrained Prediction Recovery — from the AAAI-27 paper
-*Recovering Predictions without Regretting Decisions* by Junhyeong Lee,
-Sangjin Jin, and Yongjae Lee.
+Official implementation of CPR (Cone-constrained Prediction Recovery), from the
+AAAI-27 paper *Recovering Predictions without Regretting Decisions* by
+Junhyeong Lee, Sangjin Jin, and Yongjae Lee.
 
 ## Setup
 
